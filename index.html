@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>✨ 星語占卜 — 探索你的運勢</title>
+  <meta name="description" content="星語占卜 — 點擊水晶球，揭示你今天的運勢與命運指引。">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- 星空背景 -->
+  <canvas id="starfield"></canvas>
+
+  <div class="app">
+
+    <!-- ===== 首頁區塊 ===== -->
+    <header class="header" id="header">
+      <span class="header-icon">🔮</span>
+      <h1>星語占卜</h1>
+      <p class="subtitle">點擊水晶球，讓星辰揭示你的運勢</p>
+    </header>
+
+    <!-- ===== 占卜互動區 ===== -->
+    <div class="oracle-area" id="oracle-area">
+      <div class="crystal-ball" id="crystal-ball">
+        <div class="crystal-glow"></div>
+        <canvas id="crystal-canvas" width="200" height="200"></canvas>
+        <p class="crystal-hint" id="crystal-hint">✨ 點擊水晶球開始占卜 ✨</p>
+      </div>
+    </div>
+
+    <!-- ===== 占卜結果區 ===== -->
+    <div class="result-area hidden" id="result-area">
+      <div class="result-card" id="result-card">
+        <div class="result-type" id="result-type"></div>
+
+        <div class="result-summary" id="result-summary"></div>
+
+        <div class="result-details" id="result-details">
+          <div class="detail-row" id="detail-work">
+            <span class="detail-icon">💼</span>
+            <div>
+              <span class="detail-label">工作</span>
+              <p class="detail-text" id="text-work"></p>
+            </div>
+          </div>
+          <div class="detail-row" id="detail-study">
+            <span class="detail-icon">📚</span>
+            <div>
+              <span class="detail-label">學業</span>
+              <p class="detail-text" id="text-study"></p>
+            </div>
+          </div>
+          <div class="detail-row" id="detail-love">
+            <span class="detail-icon">💕</span>
+            <div>
+              <span class="detail-label">愛情</span>
+              <p class="detail-text" id="text-love"></p>
+            </div>
+          </div>
+          <div class="detail-row" id="detail-money">
+            <span class="detail-icon">💰</span>
+            <div>
+              <span class="detail-label">金錢</span>
+              <p class="detail-text" id="text-money"></p>
+            </div>
+          </div>
+        </div>
+
+        <div class="result-quote" id="result-quote"></div>
+      </div>
+
+      <button class="btn-retry" id="btn-retry">🔮 再占卜一次</button>
+    </div>
+
+    <footer class="footer">
+      <p>✨ 星語占卜 — 僅供娛樂用途 ✨</p>
+    </footer>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,343 @@
+/* ========================================
+   星語占卜 — 運勢占卜網站
+   ======================================== */
+
+@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@300;400;500;700;900&display=swap');
+
+/* --- 變數 --- */
+:root {
+  --primary: #9B59B6;
+  --primary-light: #C39BD3;
+  --primary-dark: #7D3C98;
+  --accent-gold: #F1C40F;
+  --bg-dark: #0D0B1A;
+  --bg-card: rgba(255, 255, 255, 0.06);
+  --text-main: #F0E6FF;
+  --text-sub: #A89EC2;
+  --text-muted: #6B5F82;
+  --border: rgba(155, 89, 182, 0.25);
+  --font: 'Noto Sans TC', sans-serif;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+/* --- Reset --- */
+*, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  font-family: var(--font);
+  background: var(--bg-dark);
+  color: var(--text-main);
+  line-height: 1.6;
+  min-height: 100vh;
+  overflow-x: hidden;
+}
+
+/* --- 星空 Canvas --- */
+#starfield {
+  position: fixed;
+  top: 0; left: 0;
+  width: 100%; height: 100%;
+  z-index: 0;
+  pointer-events: none;
+}
+
+/* --- 容器 --- */
+.app {
+  position: relative;
+  z-index: 1;
+  max-width: 520px;
+  margin: 0 auto;
+  padding: 0 20px;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+/* --- 標題區 --- */
+.header {
+  text-align: center;
+  padding: 48px 0 20px;
+  animation: fadeDown 0.8s var(--ease) both;
+}
+
+.header-icon {
+  font-size: 56px;
+  display: block;
+  margin-bottom: 12px;
+  animation: float 3s ease-in-out infinite;
+  filter: drop-shadow(0 0 20px rgba(155, 89, 182, 0.6));
+}
+
+.header h1 {
+  font-size: 34px;
+  font-weight: 900;
+  background: linear-gradient(135deg, #C39BD3, #F1C40F, #1ABC9C);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  animation: gradientShift 4s ease infinite;
+  margin-bottom: 8px;
+}
+
+.subtitle {
+  font-size: 15px;
+  color: var(--text-sub);
+  letter-spacing: 1px;
+}
+
+/* ===========================
+   占卜互動區 — 水晶球
+   =========================== */
+.oracle-area {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 0;
+}
+
+.crystal-ball {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  cursor: pointer;
+  position: relative;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.crystal-glow {
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -55%);
+  width: 240px; height: 240px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(155, 89, 182, 0.3) 0%, transparent 70%);
+  animation: glowPulse 3s ease-in-out infinite;
+  pointer-events: none;
+}
+
+#crystal-canvas {
+  position: relative;
+  z-index: 2;
+  transition: transform 0.3s var(--ease);
+  filter: drop-shadow(0 0 30px rgba(155, 89, 182, 0.4));
+}
+
+.crystal-ball:hover #crystal-canvas {
+  transform: scale(1.06);
+}
+
+.crystal-ball:active #crystal-canvas {
+  transform: scale(0.95);
+}
+
+.crystal-ball.animating #crystal-canvas {
+  animation: crystalShake 0.8s ease-in-out;
+}
+
+.crystal-hint {
+  margin-top: 16px;
+  font-size: 14px;
+  color: var(--text-muted);
+  animation: pulse 2s ease-in-out infinite;
+}
+
+/* ===========================
+   占卜結果區
+   =========================== */
+.result-area {
+  padding-bottom: 20px;
+  animation: fadeUp 0.6s var(--ease) both;
+}
+
+.result-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  padding: 28px 24px;
+  backdrop-filter: blur(12px);
+  margin-bottom: 20px;
+}
+
+/* 運勢類型 */
+.result-type {
+  text-align: center;
+  margin-bottom: 16px;
+}
+
+.result-type .type-emoji {
+  font-size: 48px;
+  display: block;
+  margin-bottom: 8px;
+}
+
+.result-type .type-name {
+  font-size: 24px;
+  font-weight: 900;
+  color: var(--accent-gold);
+}
+
+/* 總結說明 */
+.result-summary {
+  text-align: center;
+  font-size: 15px;
+  color: var(--text-sub);
+  margin-bottom: 24px;
+  padding-bottom: 20px;
+  border-bottom: 1px solid rgba(255,255,255,0.06);
+  line-height: 1.8;
+}
+
+/* 四項分析 */
+.result-details {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  margin-bottom: 24px;
+}
+
+.detail-row {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: rgba(255,255,255,0.03);
+  border-radius: 14px;
+  border-left: 3px solid var(--primary);
+  animation: fadeUp 0.5s var(--ease) both;
+}
+
+.detail-row:nth-child(1) { animation-delay: 0.1s; }
+.detail-row:nth-child(2) { animation-delay: 0.2s; border-left-color: #3498DB; }
+.detail-row:nth-child(3) { animation-delay: 0.3s; border-left-color: #E91E8D; }
+.detail-row:nth-child(4) { animation-delay: 0.4s; border-left-color: #F1C40F; }
+
+.detail-icon {
+  font-size: 24px;
+  flex-shrink: 0;
+  padding-top: 2px;
+}
+
+.detail-label {
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--primary-light);
+  letter-spacing: 1px;
+}
+
+.detail-text {
+  font-size: 14px;
+  color: var(--text-sub);
+  margin-top: 2px;
+  line-height: 1.6;
+}
+
+/* 結語 */
+.result-quote {
+  text-align: center;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--accent-gold);
+  padding: 16px;
+  background: rgba(241, 196, 15, 0.08);
+  border: 1px solid rgba(241, 196, 15, 0.15);
+  border-radius: 14px;
+  line-height: 1.7;
+}
+
+/* 再占卜按鈕 */
+.btn-retry {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  border: none;
+  border-radius: 50px;
+  background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+  color: #fff;
+  font-size: 16px;
+  font-weight: 700;
+  font-family: var(--font);
+  cursor: pointer;
+  transition: all 0.3s var(--ease);
+  box-shadow: 0 0 25px rgba(155, 89, 182, 0.35);
+}
+
+.btn-retry:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0 40px rgba(155, 89, 182, 0.5);
+}
+
+.btn-retry:active {
+  transform: scale(0.97);
+}
+
+/* ===========================
+   Footer
+   =========================== */
+.footer {
+  text-align: center;
+  padding: 28px 0;
+  color: var(--text-muted);
+  font-size: 13px;
+}
+
+/* ===========================
+   工具
+   =========================== */
+.hidden { display: none !important; }
+
+/* ===========================
+   動畫
+   =========================== */
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}
+
+@keyframes pulse {
+  0%, 100% { opacity: 1; }
+  50%      { opacity: 0.4; }
+}
+
+@keyframes gradientShift {
+  0%   { background-position: 0% 50%; }
+  50%  { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+@keyframes glowPulse {
+  0%, 100% { transform: translate(-50%, -55%) scale(1); opacity: 0.6; }
+  50%      { transform: translate(-50%, -55%) scale(1.15); opacity: 1; }
+}
+
+@keyframes crystalShake {
+  0%   { transform: scale(1); }
+  15%  { transform: scale(1.08) rotate(-3deg); }
+  30%  { transform: scale(1.12) rotate(3deg); }
+  50%  { transform: scale(1.15); }
+  70%  { transform: scale(1.08) rotate(-2deg); }
+  85%  { transform: scale(1.04) rotate(1deg); }
+  100% { transform: scale(1); }
+}
+
+/* ===========================
+   RWD
+   =========================== */
+@media (max-width: 480px) {
+  .header { padding-top: 36px; }
+  .header h1 { font-size: 28px; }
+  .header-icon { font-size: 46px; }
+  .subtitle { font-size: 13px; }
+  .result-card { padding: 22px 18px; }
+  .result-type .type-name { font-size: 20px; }
+}
